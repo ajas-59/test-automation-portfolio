@@ -20,16 +20,31 @@ class LoginPage: # on définit l'emplacement des éléments qui nous intéressen
         self.champ_mot_de_passe.fill(mot_de_passe)
         self.bouton_connexion.click()
 
-class Basket:
+
+
+class BasketPage:
     def __init__(self, page: Page):
+        self.page = page
+        self.bouton_ajouter_article = page.locator("[data-test=\"add-to-cart-sauce-labs-backpack\"]")
+        self.enlever_article = page.locator("[data-test=\"remove-sauce-labs-backpack\"]")
+        self.cliquer_panier = page.locator("[data-test=\"shopping-cart-link\"]")
 
- page.locator("[data-test=\"add-to-cart-sauce-labs-backpack\"]").click()
-    page.locator("[data-test=\"remove-sauce-labs-backpack\"]").click()
-    page.locator("[data-test=\"shopping-cart-link\"]").click()
-    page.locator("[data-test=\"shopping-cart-link\"]").click()
-    page.get_by_text("Sauce Labs Backpackcarry.").click()
+    def ajout_panier(self):
+        self.bouton_ajouter_article.click()
 
+    def ajout_regarder_panier(self):
+        self.bouton_ajouter_article.click()
+        self.cliquer_panier.click()
     
+    def enlever_remettre(self):
+        self.bouton_ajouter_article.click()
+        self.enlever_article.click()
+
+    def enlever_remettre_regarder_panier(self):
+        self.bouton_ajouter_article.click()
+        self.enlever_article.click()
+        self.cliquer_panier.click() 
+
 class PaymentPage:
     def __init__(self, page: Page):
         self.page = page
